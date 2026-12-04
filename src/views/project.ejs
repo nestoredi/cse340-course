@@ -21,6 +21,23 @@
             </ul>
         <% } %>
 
+        <% if (isLoggedIn) { %>
+            <div class="volunteer-box">
+                <% if (isVolunteer) { %>
+                    <p class="volunteer-status">&#10003; You are volunteering for this project.</p>
+                    <form class="inline-form" action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                        <input type="hidden" name="returnTo" value="project">
+                        <button class="button button-secondary" type="submit">Remove me as a volunteer</button>
+                    </form>
+                <% } else { %>
+                    <form class="inline-form" action="/project/<%= project.project_id %>/volunteer" method="POST">
+                        <input type="hidden" name="returnTo" value="project">
+                        <button class="button" type="submit">Volunteer for this project</button>
+                    </form>
+                <% } %>
+            </div>
+        <% } %>
+
         <p class="action-links">
             <% if (user && user.role_name === 'admin') { %>
                 <a class="button" href="/edit-project/<%= project.project_id %>">Edit Project</a>

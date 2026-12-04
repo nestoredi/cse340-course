@@ -1,6 +1,7 @@
 -- ========================================
 -- Drop existing tables (children first) so this script can be re-run
 -- ========================================
+DROP TABLE IF EXISTS volunteer;
 DROP TABLE IF EXISTS project_category;
 DROP TABLE IF EXISTS project;
 DROP TABLE IF EXISTS category;
@@ -152,6 +153,20 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ========================================
+-- Volunteer Table (many-to-many: users <-> projects)
+-- A user can volunteer for many projects, and a project can have many volunteers.
+-- The composite primary key (user_id, project_id) prevents signing up twice.
+-- ========================================
+CREATE TABLE volunteer (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    signed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id),
+    FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+    FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE
 );
 
 -- ========================================

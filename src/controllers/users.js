@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getProjectsByVolunteer } from '../models/volunteers.js';
 
 // Validation rules for the registration form (server-side)
 const registerValidation = [
@@ -169,14 +170,18 @@ const requireRole = (role) => {
     };
 };
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const user = req.session.user;
+
+    // The projects this user has signed up to volunteer for
+    const volunteerProjects = await getProjectsByVolunteer(user.user_id);
 
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
         email: user.email,
-        role: user.role_name
+        role: user.role_name,
+        volunteerProjects
     });
 };
 

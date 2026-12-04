@@ -15,6 +15,31 @@
             <p class="action-links"><a class="button" href="/users">View All Users</a></p>
         <% } %>
     </section>
+
+    <section class="detail detail-stacked volunteer-section">
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length === 0) { %>
+            <p>You have not signed up to volunteer for any projects yet.</p>
+            <p class="action-links"><a class="button" href="/projects">Find a service project</a></p>
+        <% } else { %>
+            <ul class="volunteer-list">
+                <% volunteerProjects.forEach((project) => { %>
+                    <li class="volunteer-item">
+                        <div class="volunteer-info">
+                            <a href="/project/<%= project.project_id %>"><strong><%= project.title %></strong></a>
+                            <span><%= project.date %> &middot; <%= project.location %></span>
+                            <span><%= project.organization_name %></span>
+                        </div>
+                        <form class="inline-form" action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                            <input type="hidden" name="returnTo" value="dashboard">
+                            <button class="button button-secondary" type="submit">Remove</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </section>
 </main>
 
 <%- include('partials/footer') %>

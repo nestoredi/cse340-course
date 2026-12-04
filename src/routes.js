@@ -42,6 +42,7 @@ import {
     registerValidation,
     loginValidation
 } from './controllers/users.js';
+import { processVolunteerSignup, processVolunteerRemoval } from './controllers/volunteers.js';
 import { testErrorPage } from './controllers/errors.js';
 
 const router = express.Router();
@@ -118,6 +119,10 @@ router.get('/dashboard', requireLogin, showDashboard);
 
 // Protected users list route (admin only)
 router.get('/users', requireRole('admin'), showUsersPage);
+
+// Volunteer routes (any logged-in user)
+router.post('/project/:projectId/volunteer', requireLogin, processVolunteerSignup);
+router.post('/project/:projectId/unvolunteer', requireLogin, processVolunteerRemoval);
 
 // error-handling routes
 router.get('/test-error', testErrorPage);

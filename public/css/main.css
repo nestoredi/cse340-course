@@ -666,3 +666,84 @@ pre {
     font-weight: 600;
     font-size: 0.9rem;
 }
+
+/* ---------- Volunteering ---------- */
+
+/* A form used only to hold a button: no card look */
+form.inline-form {
+    display: inline-block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.volunteer-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-tag-bg);
+    border-radius: var(--radius);
+}
+
+.volunteer-status {
+    margin: 0;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+.volunteer-section {
+    margin-top: 1.5rem;
+}
+
+.volunteer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.volunteer-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #e3e8e6;
+}
+
+.volunteer-item:last-child {
+    border-bottom: none;
+}
+
+.volunteer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.volunteer-info span {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+/* Keep the outlined look for secondary buttons inside the small forms */
+form.inline-form button.button-secondary {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+form.inline-form button.button-secondary:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.volunteer-list {
+    width: 100%;
+}
